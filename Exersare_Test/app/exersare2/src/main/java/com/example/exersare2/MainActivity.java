@@ -73,4 +73,9 @@ public class MainActivity extends AppCompatActivity {
         it.putExtras(bundle);
         startActivityForResult(it,20);
     }
+
+    public void DeschideImagini(View view) {
+        Intent it = new Intent(this, ImaginiActivity.class);
+        startActivity(it);
+    }
 }
