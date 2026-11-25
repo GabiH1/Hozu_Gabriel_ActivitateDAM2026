@@ -11,7 +11,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Id:"
+        android:text="@string/id"
         />
     <EditText
         android:layout_width="match_parent"
@@ -91,14 +91,14 @@
     <Switch
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Are frane disc"
+        android:text="@string/are_frane_disc"
         android:id="@+id/switchFraneDisc"
         />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Rating:"
+        android:text="@string/rating"
         />
     <RatingBar
         android:id="@+id/ratingBar"
@@ -110,7 +110,7 @@
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Salveaza Bicicleta"
+        android:text="@string/salveaza_bicicleta"
         android:onClick="salveazaBicicleta"
         />
 

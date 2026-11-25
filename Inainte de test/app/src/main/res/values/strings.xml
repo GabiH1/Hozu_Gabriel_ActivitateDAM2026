@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">My Application</string>
+    <string name="id_tableta">Id tableta:</string>
+    <string name="model">Model:</string>
+    <string name="spatiumemorie">spatiuMemorie</string>
+    <string name="spatiu_de_memorie">Spatiu de memorie</string>
+    <string name="este_oled">Este Oled?</string>
+    <string name="salveaza_tableta">Salveaza tableta</string>
+    <string name="adauga_tableta">Adauga tableta</string>
+</resources>

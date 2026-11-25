@@ -70,15 +70,29 @@ public class ImaginiActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         lista = new ArrayList<>();
-                        lista.add(new ImaginiHangare("Hangar1", imagini.get(0), "https://img.magnific.com/premium-photo/spacious-aircraft-hangar-with-bright-lighting-clean-surface_908344-151517.jpg"));
-                        lista.add(new ImaginiHangare("Hangar2", imagini.get(1), "https://plus.unsplash.com/premium_photo-1661963747336-44ac33c19145?fm=jpg"));
-                        lista.add(new ImaginiHangare("Hangar3", imagini.get(2), "https://upload.wikimedia.org/wikipedia/commons/2/21/Hangar.jpeg"));
-                        lista.add(new ImaginiHangare("Hangar4", imagini.get(3), "https://images.unsplash.com/photo-1571406172996-99dcf29b2f7a?fm=jpg"));
-                        lista.add(new ImaginiHangare("Hangar5", imagini.get(4), "https://img.magnific.com/premium-photo/displaying-3d-miniature-airport-hangar-white-background_847439-91663.jpg"));
+                        String[] titluri = {"Hangar Avioane Mari", "Hangar Elicoptere", "Hangar Wikipedia", "Hangar Modern", "Hangar Aeroport"};
+                        String[] webLinks = {
+                                "https://en.wikipedia.org/wiki/Hangar",
+                                "https://ro.wikipedia.org/wiki/Hangar",
+                                "https://commons.wikimedia.org/wiki/Category:Aircraft_hangars",
+                                "https://www.britannica.com/technology/hangar",
+                                "https://en.wiktionary.org/wiki/hangar"
+                        };
+
+                        for (int i = 0; i < imagini.size(); i++) {
+                            lista.add(new ImaginiHangare(titluri[i % titluri.length], imagini.get(i), webLinks[i % webLinks.length]));
+                        }
 
                         ListView lv = findViewById(R.id.imagini);
                         ImagineAdapter adapter = new ImagineAdapter(getApplicationContext(), R.layout.items_imagini, lista);
                         lv.setAdapter(adapter);
+
+                        lv.setOnItemClickListener((parent, view, position, id) -> {
+                            ImaginiHangare item = lista.get(position);
+                            android.content.Intent intent = new android.content.Intent(ImaginiActivity.this, WebViewActivity.class);
+                            intent.putExtra("link", item.getLink());
+                            startActivity(intent);
+                        });
                     }
                 });
             }

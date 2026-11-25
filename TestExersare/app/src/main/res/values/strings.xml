@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Test</string>
+    <string name="are_frane_disc">Are frane disc</string>
+    <string name="rating">Rating:</string>
+    <string name="salveaza_bicicleta">Salveaza Bicicleta</string>
+    <string name="id">Id:</string>
+    <string name="lista_biciclete">Lista Biciclete</string>
 </resources>
