@@ -3,9 +3,15 @@ package com.example.exersare2;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import java.io.Serializable;
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
+@Entity(tableName = "hangare")
 public class Hangar implements Parcelable {
+    @PrimaryKey(autoGenerate = true)
+    int id;
 
     String nume;
     int capacitate;
@@ -15,7 +21,9 @@ public class Hangar implements Parcelable {
     float rating;
     boolean arePaza;
 
+    @Ignore
     protected Hangar(Parcel in) {
+        id = in.readInt();
         nume = in.readString();
         capacitate = in.readInt();
         esteDisponibil = in.readByte() != 0;
@@ -27,6 +35,7 @@ public class Hangar implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(id);
         dest.writeString(nume);
         dest.writeInt(capacitate);
         dest.writeByte((byte) (esteDisponibil ? 1 : 0));
@@ -35,6 +44,13 @@ public class Hangar implements Parcelable {
         dest.writeFloat(rating);
         dest.writeByte((byte) (arePaza ? 1 : 0));
     }
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
+
 
     @Override
     public int describeContents() {

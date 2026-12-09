@@ -45,6 +45,11 @@ public class ListaHangare extends AppCompatActivity {
         Intent it = getIntent();
         //ArrayList<Hangar> hangare = (ArrayList<Hangar>) it.getSerializableExtra("lista");
         hangare = it.getParcelableArrayListExtra("lista");
+        if (hangare == null) hangare = new ArrayList<>();
+
+        List<Hangar> dinBD = HangarDatabase.getInstance(this).hangarDao().getHangare();
+        hangare.clear();
+        hangare.addAll(dinBD);
 //        ArrayAdapter<Hangar> adapter = new ArrayAdapter<>(
 //                getApplicationContext(),
 //                android.R.layout.simple_list_item_1,
@@ -80,6 +85,7 @@ public class ListaHangare extends AppCompatActivity {
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
                 Hangar hangar = hangare.get(position);
+                HangarDatabase.getInstance(ListaHangare.this).hangarDao().delete(hangar);
                 hangare.remove(hangar);
                 adapter.notifyDataSetChanged();
 

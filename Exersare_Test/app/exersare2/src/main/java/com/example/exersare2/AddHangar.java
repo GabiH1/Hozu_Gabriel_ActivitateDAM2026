@@ -104,6 +104,13 @@ public class AddHangar extends AppCompatActivity {
         bundle.putFloat("rating", rating);
         bundle.putBoolean("arePaza", arePaza);
         Hangar hangar = new Hangar(nume, capacitate, esteDisponibil, tip, locatie, rating, arePaza);
+
+        boolean esteModificare = getIntent().hasExtra("hangar");
+        if (!esteModificare) {
+            long idNou = HangarDatabase.getInstance(this).hangarDao().insert(hangar);
+            hangar.setId((int) idNou);
+            Toast.makeText(this, "Salvat in BD cu id " + idNou, Toast.LENGTH_SHORT).show();
+        }
         bundle.putParcelable("hangar", hangar);
 
         intent.putExtras(bundle);

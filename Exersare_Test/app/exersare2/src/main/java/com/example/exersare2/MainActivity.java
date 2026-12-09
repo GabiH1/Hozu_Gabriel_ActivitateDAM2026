@@ -3,6 +3,7 @@ package com.example.exersare2;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -58,7 +59,7 @@ public class MainActivity extends AppCompatActivity {
                 Hangar hangar = new Hangar(nume, capacitate, esteDisponibil, tip, locatie, rating, arePaza);
 
                 hangare.add(hangar);
-                Toast.makeText(this,hangar.toString(),Toast.LENGTH_LONG).show();
+//                Toast.makeText(this,hangar.toString(),Toast.LENGTH_LONG).show();
 
                 TextView tv=findViewById(R.id.textView);
                 tv.setText(hangare.toString());
@@ -77,5 +78,16 @@ public class MainActivity extends AppCompatActivity {
     public void DeschideImagini(View view) {
         Intent it = new Intent(this, ImaginiActivity.class);
         startActivity(it);
+    }
+
+    public void CautaHangar(View view) {
+        EditText et=findViewById(R.id.etCautare);
+        String nume=et.getText().toString();
+        List<Hangar> rezultat=HangarDatabase.getInstance(this).hangarDao().getByNume(nume);
+        if (rezultat.isEmpty()) {
+            Toast.makeText(this, "Nu exista hangar cu numele " + nume, Toast.LENGTH_LONG).show();
+        } else {
+            Toast.makeText(this, rezultat.toString(), Toast.LENGTH_LONG).show();
+        }
     }
 }
