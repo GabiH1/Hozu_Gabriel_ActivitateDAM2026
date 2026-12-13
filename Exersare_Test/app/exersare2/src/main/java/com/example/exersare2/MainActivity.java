@@ -61,8 +61,8 @@ public class MainActivity extends AppCompatActivity {
                 hangare.add(hangar);
 //                Toast.makeText(this,hangar.toString(),Toast.LENGTH_LONG).show();
 
-                TextView tv=findViewById(R.id.textView);
-                tv.setText(hangare.toString());
+//                TextView tv=findViewById(R.id.textView);
+//                tv.setText(hangare.toString());
             }
         }
     }
@@ -89,5 +89,10 @@ public class MainActivity extends AppCompatActivity {
         } else {
             Toast.makeText(this, rezultat.toString(), Toast.LENGTH_LONG).show();
         }
+    }
+
+    public void DeschideFavorite(View view) {
+        Intent it = new Intent(this, FavoriteActivity.class);
+        startActivity(it);
     }
 }

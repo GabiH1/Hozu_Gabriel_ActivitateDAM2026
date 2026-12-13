@@ -1,6 +1,7 @@
 package com.example.exersare2;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -85,11 +86,17 @@ public class ListaHangare extends AppCompatActivity {
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
                 Hangar hangar = hangare.get(position);
-                HangarDatabase.getInstance(ListaHangare.this).hangarDao().delete(hangar);
-                hangare.remove(hangar);
-                adapter.notifyDataSetChanged();
 
-                Toast.makeText(ListaHangare.this, "Hangarul a fost stres", Toast.LENGTH_LONG).show();
+                SharedPreferences sp;
+                sp = getSharedPreferences("favoriteHangare", MODE_PRIVATE);
+                int nr = sp.getInt("nr", 0);
+
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putString("hangar_" + nr, hangar.toString());
+                editor.putInt("nr", nr + 1);
+                editor.commit();
+
+                Toast.makeText(ListaHangare.this, "Hangar salvat la favorite!", Toast.LENGTH_SHORT).show();
                 return true;
             }
         });

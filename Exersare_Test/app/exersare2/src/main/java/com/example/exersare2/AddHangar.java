@@ -19,6 +19,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.BufferedWriter;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+
 public class AddHangar extends AppCompatActivity {
 
     @Override
@@ -109,7 +115,8 @@ public class AddHangar extends AppCompatActivity {
         if (!esteModificare) {
             long idNou = HangarDatabase.getInstance(this).hangarDao().insert(hangar);
             hangar.setId((int) idNou);
-            Toast.makeText(this, "Salvat in BD cu id " + idNou, Toast.LENGTH_SHORT).show();
+            salveazaInFisier(hangar);
+            Toast.makeText(this, "Salvat in BD cu id " + idNou + "Si in fisier", Toast.LENGTH_SHORT).show();
         }
         bundle.putParcelable("hangar", hangar);
 
@@ -117,5 +124,17 @@ public class AddHangar extends AppCompatActivity {
         setResult(RESULT_OK, intent);
         finish();
 
+    }
+    private void salveazaInFisier(Hangar hangar) {
+        try {
+            FileOutputStream fos;
+            fos = openFileOutput("hangare.txt", MODE_APPEND);
+            fos.write((hangar.toString() + "\n").getBytes());
+            fos.close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
