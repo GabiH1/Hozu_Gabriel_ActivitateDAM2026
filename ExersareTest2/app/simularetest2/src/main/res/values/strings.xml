@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">SimulareTest2</string>
+    <string name="oras">Oras:</string>
+    <string name="bucharest">Bucharest</string>
+    <string name="categorie">Categorie</string>
+    <string name="pret">pret</string>
+    <string name="adauga_destinatie">Adauga Destinatie</string>
+    <string name="lista_destinatii">Lista Destinatii</string>
+    <string name="destinatii_din_locatie">Destinatii din locatie</string>
+</resources>

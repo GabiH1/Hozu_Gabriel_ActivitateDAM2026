@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".AddRestaurantActivity">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nume:"
+        />
+    <EditText
+        android:id="@+id/numeET"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nume restaurant"
+        />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tip Bucatarie"
+        />
+    <Spinner
+        android:id="@+id/TipBucatarieSp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nivel Pret"
+        />
+    <RadioGroup
+        android:id="@+id/NivelPretRG"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        >
+        <RadioButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Buget"/>
+        <RadioButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mediu"
+            />
+        <RadioButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Premiu"
+            />
+    </RadioGroup>
+    <CheckBox
+        android:id="@+id/AreTerasaCB"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Are Terasa?"
+        />
+    <Switch
+        android:id="@+id/AcceptaReservariSW"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Accepta Rezervari?"
+        />
+
+    <RatingBar
+        android:id="@+id/RatingBar"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:numStars="5" />
+
+    <Button
+        android:id="@+id/SalveazaBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Salveaza Restaurant"
+        />
+
+</LinearLayout>

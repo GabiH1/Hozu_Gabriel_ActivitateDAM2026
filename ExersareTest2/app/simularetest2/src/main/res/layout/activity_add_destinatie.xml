@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".AddDestinatieActivity">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/oras"
+        />
+    <EditText
+        android:id="@+id/hozu_gabriel_orasET"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/bucharest"
+        />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/categorie"
+        />
+    <Spinner
+        android:id="@+id/hozu_gabriel_categorieSP"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        />
+    <Switch
+        android:id="@+id/hozu_gabriel_esteVizitataSW"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Este vizitata?"
+        />
+
+    <RatingBar
+        android:id="@+id/hozu_gabriel_ratingRB"
+        android:layout_width="238dp"
+        android:layout_height="55dp"
+        android:numStars="5"
+        />
+    <EditText
+        android:id="@+id/hozu_gabriel_pretET"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/pret"/>
+    <Button
+        android:id="@+id/hozu_gabriel_btnSalveaza"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Salveaza in DB"
+        />
+
+
+</LinearLayout>

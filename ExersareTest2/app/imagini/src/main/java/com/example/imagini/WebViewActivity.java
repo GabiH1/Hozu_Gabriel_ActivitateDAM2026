@@ -3,6 +3,7 @@ package com.example.imagini;
 import android.content.Intent;
 import android.os.Bundle;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,6 +27,7 @@ public class WebViewActivity extends AppCompatActivity {
         Intent it=getIntent();
         String link=it.getStringExtra("link");
         WebView webView=findViewById(R.id.webView);
+        webView.setWebViewClient(new WebViewClient());
         webView.loadUrl(link);
     }
 }

@@ -25,3 +25,6 @@ dependencyResolutionManagement {
 rootProject.name = "Exersare Test 2"
 include(":app")
 include(":app:imagini")
+include(":app:json")
+include(":app:bazededate")
+include(":app:simularetest2")
