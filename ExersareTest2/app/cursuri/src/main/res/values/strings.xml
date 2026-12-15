@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">cursuri</string>
+    <string name="sincronizare_date">Sincronizare Date</string>
+    <string name="vizualizare_date">Vizualizare date</string>
+    <string name="vizualizare_baza_de_date">Vizualizare baza de date</string>
+</resources>

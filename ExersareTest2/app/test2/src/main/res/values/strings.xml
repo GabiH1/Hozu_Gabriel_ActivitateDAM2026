@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">test2</string>
+    <string name="sincronizare_date">Sincronizare date</string>
+    <string name="vizualizare_date">Vizualizare date</string>
+    <string name="zboruri">" zboruri"</string>
+    <string name="destinatie">Destinatie</string>
+</resources>
